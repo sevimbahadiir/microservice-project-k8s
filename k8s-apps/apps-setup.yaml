@@ -1,0 +1,307 @@
+﻿# --- AUTH SERVICE ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-service
+  template:
+    metadata:
+      labels:
+        app: auth-service
+    spec:
+      containers:
+      - name: auth-service
+        image: book-app/auth:v1
+        imagePullPolicy: Never
+        env:
+        - name: DB_HOST
+          value: "postgres"
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_USERNAME
+          value: "asya"
+        - name: DB_PASSWORD
+          value: "Asya1234"
+        - name: DB_DATABASE
+          value: "dbpostgre"
+        - name: DB_SYNCHRONIZE
+          value: "true"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: KAFKA_BROKERS
+          value: "kafka-svc:9092"
+        - name: JWT_SECRET
+          value: "cat"
+        - name: AUTH_PORT
+          value: "3060"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-service
+spec:
+  selector:
+    app: auth-service
+  ports:
+    - protocol: TCP
+      port: 3060
+      targetPort: 3060
+---
+# --- USERS SERVICE ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: users-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: users-service
+  template:
+    metadata:
+      labels:
+        app: users-service
+    spec:
+      containers:
+      - name: users-service
+        image: book-app/users:v1
+        imagePullPolicy: Never
+        env:
+        - name: DB_HOST
+          value: "postgres"
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_USERNAME
+          value: "asya"
+        - name: DB_PASSWORD
+          value: "Asya1234"
+        - name: DB_DATABASE
+          value: "dbpostgre"
+        - name: DB_SYNCHRONIZE
+          value: "true"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: KAFKA_BROKERS
+          value: "kafka-svc:9092"
+        - name: USERS_PORT
+          value: "3040"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: users-service
+spec:
+  selector:
+    app: users-service
+  ports:
+    - protocol: TCP
+      port: 3040
+      targetPort: 3040
+---
+# --- BOOKS SERVICE ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: books-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: books-service
+  template:
+    metadata:
+      labels:
+        app: books-service
+    spec:
+      containers:
+      - name: books-service
+        image: book-app/books:v1
+        imagePullPolicy: Never
+        env:
+        - name: DB_HOST
+          value: "postgres"
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_USERNAME
+          value: "asya"
+        - name: DB_PASSWORD
+          value: "Asya1234"
+        - name: DB_DATABASE
+          value: "dbpostgre"
+        - name: DB_SYNCHRONIZE
+          value: "true"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: KAFKA_BROKERS
+          value: "kafka-svc:9092"
+        - name: BOOKS_PORT
+          value: "3020"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: books-service
+spec:
+  selector:
+    app: books-service
+  ports:
+    - protocol: TCP
+      port: 3020
+      targetPort: 3020
+---
+# --- ROLES SERVICE ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: roles-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: roles-service
+  template:
+    metadata:
+      labels:
+        app: roles-service
+    spec:
+      containers:
+      - name: roles-service
+        image: book-app/roles:v1
+        imagePullPolicy: Never
+        env:
+        - name: DB_HOST
+          value: "postgres"
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_USERNAME
+          value: "asya"
+        - name: DB_PASSWORD
+          value: "Asya1234"
+        - name: DB_DATABASE
+          value: "dbpostgre"
+        - name: DB_SYNCHRONIZE
+          value: "true"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: KAFKA_BROKERS
+          value: "kafka-svc:9092"
+        - name: ROLES_PORT
+          value: "3050"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: roles-service
+spec:
+  selector:
+    app: roles-service
+  ports:
+    - protocol: TCP
+      port: 3050
+      targetPort: 3050
+---
+# --- LIBRARY SERVICE ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: library-service
+  template:
+    metadata:
+      labels:
+        app: library-service
+    spec:
+      containers:
+      - name: library-service
+        image: book-app/library:v1
+        imagePullPolicy: Never
+        env:
+        - name: DB_HOST
+          value: "postgres"
+        - name: DB_PORT
+          value: "5432"
+        - name: DB_USERNAME
+          value: "asya"
+        - name: DB_PASSWORD
+          value: "Asya1234"
+        - name: DB_DATABASE
+          value: "dbpostgre"
+        - name: DB_SYNCHRONIZE
+          value: "true"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: KAFKA_BROKERS
+          value: "kafka-svc:9092"
+        - name: LIBRARY_PORT
+          value: "3030"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: library-service
+spec:
+  selector:
+    app: library-service
+  ports:
+    - protocol: TCP
+      port: 3030
+      targetPort: 3030
+---
+# --- API GATEWAY ---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+      - name: api-gateway
+        image: book-app/gateway:v1
+        imagePullPolicy: Never
+        env:
+        - name: KAFKA_BROKERS
+          value: "kafka-svc:9092"
+        - name: REDIS_URL
+          value: "redis://redis:6379"
+        - name: API_GATEWAY_PORT
+          value: "3010"
+        - name: AUTH_URL
+          value: "http://auth-service:3060"
+        - name: USERS_URL
+          value: "http://users-service:3040"
+        - name: BOOKS_URL
+          value: "http://books-service:3020"
+        - name: ROLES_URL
+          value: "http://roles-service:3050"
+        - name: LIBRARY_URL
+          value: "http://library-service:3030"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api-gateway
+spec:
+  selector:
+    app: api-gateway
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 3010
+      targetPort: 3010
+      nodePort: 30000
